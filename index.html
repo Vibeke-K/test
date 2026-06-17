@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telenor VM-Quiz 🏆</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="Telenor Norge B2B Mobile offisielle VM-Quiz og resultattjeneste. Svar på 14 morsomme fotballspørsmål!">
+  <meta name="author" content="Strategi & Forretningsutvikling">
+  
+  <!-- Google Fonts - DM Sans (Official Telenor Web Fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       TELEGRAFEN DESIGN SYSTEM - CORE VARIABLES
+       ========================================== */
+    :root {
+      /* Primary Colors */
+      --tg-dark-blue: #070452;
+      --tg-mid-blue: #1C16C5;
+      --tg-telenor-blue: #00C8FF;
+      --tg-blue: #2954FF;
+      --tg-light-cyan: #EBFFFF;
+      --tg-white: #FFFFFF;
+      --tg-off-white: #E8FDFF;
+
+      /* Secondary Colors */
+      --tg-light-blue: #B4FFFF;
+      --tg-accent-cyan: #ADFFFE;
+      --tg-accent-green: #B0FBB8;
+      --tg-accent-yellow: #FEF6B8;
+      --tg-accent-pink: #FFB8D7;
+
+      /* Attention Grabbers */
+      --tg-hot-pink: #FF2483;
+      --tg-bright-yellow: #FDE408;
+      --tg-vivid-orange: #FF700A;
+
+      /* Status Colors (Consistent Vector Dots) */
+      --tg-status-green: #00D28A;
+      --tg-status-yellow: #FFC700;
+      --tg-status-red: #FF3B30;
+
+      /* Layout & Spacing */
+      --tg-space-unit: 8px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 20px;
+      
+      --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* ==========================================
+       BASE & RESET STYLES
+       ========================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'DM Sans', Arial, sans-serif;
+      background: radial-gradient(circle at 50% 10%, #0c096a 0%, #040228 80%);
+      color: var(--tg-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--tg-dark-blue);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 200, 255, 0.3);
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--tg-dark-blue);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--tg-telenor-blue);
+    }
+
+    /* ==========================================
+       HEADER STYLE
+       ========================================== */
+    header {
+      background: rgba(7, 4, 82, 0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand svg {
+      filter: drop-shadow(0 0 8px rgba(0, 200, 255, 0.6));
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--tg-white) 30%, var(--tg-telenor-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--tg-light-blue);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .completion-tracker {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .completion-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--tg-hot-pink);
+      box-shadow: 0 0 8px var(--tg-hot-pink);
+    }
+
+    .completion-dot.complete {
+      background-color: var(--tg-status-green);
+      box-shadow: 0 0 8px var(--tg-status-green);
+    }
+
+    /* ==========================================
+       TABS NAVIGATION
+       ========================================== */
+    .tabs-container {
+      max-width: 1200px;
+      margin: 24px auto 8px auto;
+      width: 100%;
+      padding: 0 24px;
+    }
+
+    .tabs {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.6);
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--tg-white);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      background: var(--tg-blue);
+      color: var(--tg-white);
+      box-shadow: 0 4px 15px rgba(41, 84, 255, 0.4), inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    /* ==========================================
+       MAIN CONTENT CONTAINER
+       ========================================== */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 16px 24px 48px 24px;
+      flex: 1;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease-out forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       GLASSMORPHIC CARDS & SECTIONS
+       ========================================== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-top: 16px;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 32px 0 16px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--tg-light-blue);
+      border-bottom: 2px solid rgba(0, 200, 255, 0.15);
+      padding-bottom: 8px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 8px;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(0, 200, 255, 0.3), transparent);
+      opacity: 0;
+      transition: var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 200, 255, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 200, 255, 0.05);
+    }
+
+    .glass-card:hover::before {
+      opacity: 1;
+    }
+
+    .points-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0, 200, 255, 0.12);
+      border: 1px solid rgba(0, 200, 255, 0.3);
+      color: var(--tg-telenor-blue);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.5px;
+    }
+
+    /* ==========================================
+       FORM CONTROLS & STYLING
+       ========================================== */
+    .form-group {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--tg-light-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      max-width: 85%;
+    }
+
+    select, input[type="text"], input[type="number"] {
+      width: 100%;
+      background: rgba(7, 4, 82, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--tg-white);
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition-smooth);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus {
+      border-color: var(--tg-telenor-blue);
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.25);
+      background: rgba(7, 4, 82, 0.8);
+    }
+
+    select option {
+      background: #09074a;
+      color: var(--tg-white);
+    }
+
+    /* Score match inputs */
+    .score-input-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .score-team-label {
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .score-team-label.left {
+      text-align: right;
+    }
+    .score-team-label.right {
+      text-align: left;
+    }
+
+    .score-input-box {
+      width: 60px;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 8px;
+    }
+
+    .score-separator {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--tg-light-blue);
+    }
+
+    /* Range input styling */
+    .range-container {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--tg-telenor-blue);
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--tg-telenor-blue);
+      transition: var(--transition-smooth);
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .range-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-width: 45px;
+      text-align: right;
+      color: var(--tg-telenor-blue);
+    }
+
+    .opponent-settings-btn {
+      background: none;
+      border: none;
+      color: var(--tg-telenor-blue);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      opacity: 0.6;
+      transition: var(--transition-smooth);
+    }
+
+    .opponent-settings-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+    .input-info-hint {
+      font-size: 0.75rem;
+      color: var(--tg-light-blue);
+      opacity: 0.9;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+
+    .funny-note {
+      color: var(--tg-accent-pink);
+      font-style: italic;
+    }
+
+    /* ==========================================
+       SUBMIT & FLOATING UTILITY BAR
+       ========================================== */
+    .floating-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 4, 82, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 200, 255, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 200, 255, 0.1);
+      z-index: 99;
+      max-width: 90%;
+      width: 600px;
+    }
+
+    .floating-info {
+      flex: 1;
+    }
+
+    .floating-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--tg-light-blue);
+      text-transform: uppercase;
+    }
+
+    .floating-stats {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--tg-blue) 0%, var(--tg-mid-blue) 100%);
+      color: var(--tg-white);
+      box-shadow: 0 4px 15px rgba(41, 84, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(41, 84, 255, 0.5);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--tg-hot-pink) 0%, #d8005b 100%);
+      color: var(--tg-white);
+      box-shadow: 0 4px 15px rgba(255, 36, 131, 0.4);
+    }
+
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 36, 131, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--tg-white);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* ==========================================
+       SCOREBOARD & LIVE TRACKER
+       ========================================== */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .dashboard-grid {
+        grid-template-columns: 320px 1fr;
+      }
+    }
+
+    .scoreboard-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .circular-progress-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .progress-svg {
+      width: 180px;
+      height: 180px;
+      transform: rotate(-90deg);
+    }
+
+    .progress-bg-circle {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.05);
+      stroke-width: 12;
+    }
+
+    .progress-fg-circle {
+      fill: none;
+      stroke: var(--tg-telenor-blue);
+      stroke-width: 12;
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440; /* 440 = 0% */
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.1, 0.8, 0.25, 1);
+      filter: drop-shadow(0 0 6px rgba(0, 200, 255, 0.5));
+    }
+
+    .progress-text-container {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .points-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--tg-white);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .points-max {
+      font-size: 0.85rem;
+      color: var(--tg-light-blue);
+      font-weight: 500;
+    }
+
+    .points-verdict {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--tg-telenor-blue);
+      margin-top: 16px;
+    }
+
+    .scoreboard-table-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .sc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .sc-table th {
+      background-color: var(--tg-dark-blue);
+      color: var(--tg-white);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid var(--tg-telenor-blue);
+    }
+
+    .sc-table th:nth-child(1) { width: 45%; }
+    .sc-table th:nth-child(2) { width: 25%; }
+    .sc-table th:nth-child(3) { width: 20%; }
+    .sc-table th:nth-child(4) { width: 10%; }
+
+    .sc-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.9rem;
+    }
+
+    .sc-table tr:nth-child(even) td {
+      background-color: rgba(255, 255, 255, 0.01);
+    }
+
+    .sc-table tr:hover td {
+      background-color: rgba(0, 200, 255, 0.04);
+    }
+
+    .sc-title {
+      font-weight: 700;
+      color: var(--tg-white);
+    }
+
+    .sc-points-badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+    }
+
+    .sc-points-badge.positive {
+      background-color: rgba(0, 210, 138, 0.15);
+      color: var(--tg-status-green);
+      border: 1px solid rgba(0, 210, 138, 0.3);
+    }
+
+    .sc-points-badge.zero {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Status Dot */
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .status-dot.green { background-color: var(--tg-status-green); box-shadow: 0 0 6px var(--tg-status-green); }
+    .status-dot.yellow { background-color: var(--tg-status-yellow); box-shadow: 0 0 6px var(--tg-status-yellow); }
+    .status-dot.red { background-color: var(--tg-status-red); box-shadow: 0 0 6px var(--tg-status-red); }
+
+    .grade-input-box {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--tg-white);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    
+    .grade-input-box:focus {
+      border-color: var(--tg-telenor-blue);
+      background: rgba(7,4,82,0.8);
+    }
+
+    /* ==========================================
+       VM-ASSISTENT CHAT STYLE
+       ========================================== */
+    .chat-container {
+      background: rgba(7, 4, 82, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-lg);
+      height: 550px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    .chat-header {
+      background: rgba(7, 4, 82, 0.8);
+      border-bottom: 1px solid rgba(0, 200, 255, 0.15);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-status {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-status h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .chat-status span {
+      font-size: 0.75rem;
+      color: var(--tg-status-green);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      animation: messageSlide 0.3s cubic-bezier(0.1, 0.8, 0.25, 1) forwards;
+    }
+
+    @keyframes messageSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.bot {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--tg-white);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message.user {
+      background: var(--tg-blue);
+      color: var(--tg-white);
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 15px rgba(41, 84, 255, 0.2);
+    }
+
+    .chat-widget-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 4px 0;
+      font-size: 0.8rem;
+    }
+    
+    .chat-widget-table th {
+      background-color: var(--tg-dark-blue);
+      color: var(--tg-telenor-blue);
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--tg-telenor-blue);
+    }
+
+    .chat-widget-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .chip-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: rgba(7, 4, 82, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .chip {
+      background: rgba(0, 200, 255, 0.08);
+      border: 1px solid rgba(0, 200, 255, 0.2);
+      color: var(--tg-telenor-blue);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .chip:hover {
+      background: var(--tg-telenor-blue);
+      color: var(--tg-dark-blue);
+      box-shadow: 0 0 10px rgba(0, 200, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .chat-input-bar {
+      padding: 16px 24px;
+      background: rgba(7, 4, 82, 0.8);
+      border-top: 1px solid rgba(0, 200, 255, 0.15);
+      display: flex;
+      gap: 12px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(7, 4, 82, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--tg-white);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: var(--transition-smooth);
+    }
+
+    .chat-input:focus {
+      border-color: var(--tg-telenor-blue);
+      background: rgba(7, 4, 82, 0.8);
+      box-shadow: 0 0 12px rgba(0, 200, 255, 0.15);
+    }
+
+    /* ==========================================
+       FOOTER STYLE (TELEGRAFEN COMPLIANT)
+       ========================================== */
+    footer {
+      background: rgba(7, 4, 82, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 24px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.4);
+      font-weight: 500;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================
+       MEDIA QUERIES (MOBILE SIZING)
+       ========================================== */
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 16px;
+      }
+      .brand h1 {
+        font-size: 1.3rem;
+      }
+      .completion-tracker {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+      }
+      .tabs-container {
+        padding: 0 16px;
+        margin: 16px auto 4px auto;
+      }
+      .tab-btn {
+        padding: 10px 8px;
+        font-size: 0.8rem;
+        gap: 4px;
+      }
+      main {
+        padding: 8px 16px 80px 16px;
+      }
+      .glass-card {
+        padding: 16px;
+      }
+      .floating-bar {
+        width: calc(100% - 32px);
+        padding: 8px 16px;
+        bottom: 16px;
+        gap: 12px;
+      }
+      .floating-stats {
+        font-size: 0.85rem;
+      }
+      .sc-table th, .sc-table td {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+      }
+      .progress-svg {
+        width: 140px;
+        height: 140px;
+      }
+      .points-number {
+        font-size: 1.8rem;
+      }
+      .chat-container {
+        height: 450px;
+      }
+      .message {
+        max-width: 90%;
+        font-size: 0.85rem;
+        padding: 10px 14px;
+      }
+      .footer-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Confetti Particle Overlay Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==========================================
+       HEADER
+       ========================================== -->
+  <header>
+    <div class="header-container">
+      <div class="brand">
+        <!-- Telenor Propeller Logo SVG -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="2.5" fill="#00C8FF"/>
+          <path d="M12 4c-1.5 0-3 1-3.5 2.5C10 7.5 11 9 12 10c1-1 2-2.5 3.5-3.5C15 5 13.5 4 12 4z" fill="#00C8FF"/>
+          <path d="M20 12c0-1.5-1-3-2.5-3.5C16.5 10 15 11 14 12c1 1 2.5 2 3.5 3.5C19 15 20 13.5 20 12z" fill="#2954FF"/>
+          <path d="M12 20c1.5 0 3-1 3.5-2.5C14 16.5 13 15 12 14c-1 1-2 2.5-3.5 3.5C9 19 10.5 20 12 20z" fill="#00C8FF"/>
+          <path d="M4 12c0 1.5 1 3 2.5 3.5C7.5 14 9 13 10 12 9 11 7.5 10 6.5 8.5 5 9 4 10.5 4 12z" fill="#2954FF"/>
+        </svg>
+        <div>
+          <h1>Telenor VM-Quiz</h1>
+          <div class="brand-sub">Strategi & Forretningsutvikling</div>
+        </div>
+      </div>
+      <div class="completion-tracker" id="completion-tracker">
+        <div class="completion-dot" id="completion-dot"></div>
+        <span id="completion-text">0 av 14 besvart</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       TAB NAVIGATION
+       ========================================== -->
+  <div class="tabs-container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tips')">
+        <span>📝</span> Mine Tips
+      </button>
+      <button class="tab-btn" onclick="switchTab('scoreboard')">
+        <span>📊</span> Live Scoreboard
+      </button>
+      <button class="tab-btn" onclick="switchTab('assistant')">
+        <span>🤖</span> VM-Assistenten
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MAIN VIEW
+       ========================================== -->
+  <main>
+
+    <!-- ==========================================
+         TAB 1: MINE TIPS (PREDICTIONS)
+         ========================================== -->
+    <div id="tab-tips" class="tab-content active">
+      
+      <!-- Navn og lag registrering (Spørsmål 1) -->
+      <div class="glass-card" style="margin-bottom: 32px; border: 1px solid rgba(0, 200, 255, 0.25); background: rgba(0, 200, 255, 0.04); box-shadow: 0 4px 30px rgba(0, 200, 255, 0.1);">
+        <span class="points-badge" style="background: var(--tg-blue); box-shadow: 0 0 10px rgba(41, 84, 255, 0.4); text-transform: uppercase; font-size: 0.7rem; font-weight: 800;">Spørsmål 1</span>
+        <div class="question-text" style="font-size: 1.25rem; font-weight: 700; color: var(--tg-white);">1. Skriv inn navnet ditt (eller lagnavn dersom dere er et lag)</div>
+        <div class="form-group" style="margin-top: 12px;">
+          <label for="participant-name" style="color: var(--tg-light-blue); font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px;">Navn / Medlemmer på laget</label>
+          <input type="text" id="participant-name" class="chat-input" style="width: 100%; font-size: 1.1rem; padding: 12px 16px; border-radius: var(--radius-md); background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(0, 200, 255, 0.25); color: #fff; transition: var(--transition-smooth);" placeholder="F.eks. Ola Nordmann / Super-Mobil-Teamet 🚀" onchange="saveParticipantName(this.value)">
+        </div>
+        <div style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+          <button class="btn btn-accent" onclick="generateShareLink()" style="font-size: 0.85rem; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px; border: none; cursor: pointer; background: linear-gradient(135deg, var(--tg-cyan), var(--tg-blue));">
+            <span>🔗</span> Generer delingslenke til kollegaer
+          </button>
+          <button class="btn" onclick="importShareCodePrompt()" style="font-size: 0.85rem; padding: 8px 16px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+            <span>📥</span> Lim inn delingskode
+          </button>
+        </div>
+        <div class="input-info-hint" style="margin-top: 12px; font-size: 0.8rem; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 6px;">
+          <span>📧</span> <span>Når quizen er utfylt, ta en skjermdump og send til <strong>Anniken Hegna</strong>!</span>
+        </div>
+      </div>
+
+      <!-- TURNERINGEN QUESTIONS -->
+      <h2 class="section-title">🏆 Turneringen (100 poeng max)</h2>
+      <div class="card-grid">
+        
+        <!-- Q1: Vinner -->
+        <div class="glass-card">
+          <span class="points-badge">20p</span>
+          <div class="question-text">2. Hvilket land vinner fotball VM for menn 2026?</div>
+          <div class="form-group">
+            <label for="q1">Velg vinnerland</label>
+            <select id="q1" onchange="savePrediction('q1', this.value)">
+              <option value="">-- Velg Land --</option>
+              <option value="Norge">🇳🇴 Norge (Tippe med hjertet! 🤍)</option>
+              <option value="Sverige">🇸🇪 Sverige (Irritere naboen? 🤫)</option>
+              <option value="Argentina">🇦🇷 Argentina (Messi på rullator 👴)</option>
+              <option value="Frankrike">🇫🇷 Frankrike (Raskere enn Telenor 5G ⚡)</option>
+              <option value="Brasil">🇧🇷 Brasil (Samba-garanti 💃)</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (It's coming home... kanskje? 🍻)</option>
+              <option value="Spania">🇪🇸 Spania (Tik-taka fotball 📐)</option>
+              <option value="Tyskland">🇩🇪 Tyskland (Klassisk tysk maskinfotball 🤖)</option>
+              <option value="Portugal">🇵🇹 Portugal (Siste dans for CR7? 🕺)</option>
+              <option value="Nederland">🇳🇱 Nederland (Klassisk oransje fyrverkeri 🍊)</option>
+              <option value="Kroatia">🇭🇷 Kroatia (Sliter aldri ut 🔋)</option>
+              <option value="Italia">🇮🇹 Italia (Solid forsvar og god pasta 🍝)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q2: Taper finalen -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">3. Hvem taper finalen?</div>
+          <div class="form-group">
+            <label for="q2">Velg tapende finalist</label>
+            <select id="q2" onchange="savePrediction('q2', this.value)">
+              <option value="">-- Velg Land --</option>
+              <option value="Norge">🇳🇴 Norge (Surt sølv 🥈)</option>
+              <option value="Sverige">🇸🇪 Sverige (Klassisk svensk kollaps 🇸🇪)</option>
+              <option value="Argentina">🇦🇷 Argentina</option>
+              <option value="Frankrike">🇫🇷 Frankrike</option>
+              <option value="Brasil">🇧🇷 Brasil</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (Tradisjon tro: taper på straffer 🥅)</option>
+              <option value="Spania">🇪🇸 Spania</option>
+              <option value="Tyskland">🇩🇪 Tyskland</option>
+              <option value="Portugal">🇵🇹 Portugal</option>
+              <option value="Nederland">🇳🇱 Nederland</option>
+              <option value="Kroatia">🇭🇷 Kroatia</option>
+              <option value="Italia">🇮🇹 Italia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q3: Finaleresultat -->
+        <div class="glass-card">
+          <span class="points-badge">20p</span>
+          <div class="question-text">4. Hva blir finaleresultatet etter fulltid?</div>
+          <div class="score-input-container">
+            <span class="score-team-label left" id="finalist-left-label">Finalist 1</span>
+            <input type="number" id="q3_home" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveFinalScore()">
+            <span class="score-separator">-</span>
+            <input type="number" id="q3_away" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveFinalScore()">
+            <span class="score-team-label right" id="finalist-right-label">Finalist 2</span>
+          </div>
+          <div class="input-info-hint">Ekskluderer ekstraomganger. <span class="funny-note">Håper på målfest!</span></div>
+        </div>
+
+        <!-- Q4: Bronsefinale -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">5. Hvilket lag vinner bronsefinalen?</div>
+          <div class="form-group">
+            <label for="q4">Velg 3. plass</label>
+            <select id="q4" onchange="savePrediction('q4', this.value)">
+              <option value="">-- Velg Land --</option>
+              <option value="Norge">🇳🇴 Norge (Trøstegull på pallen! 🥉)</option>
+              <option value="Sverige">🇸🇪 Sverige</option>
+              <option value="Argentina">🇦🇷 Argentina</option>
+              <option value="Frankrike">🇫🇷 Frankrike</option>
+              <option value="Brasil">🇧🇷 Brasil</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+              <option value="Spania">🇪🇸 Spania</option>
+              <option value="Tyskland">🇩🇪 Tyskland</option>
+              <option value="Portugal">🇵🇹 Portugal</option>
+              <option value="Nederland">🇳🇱 Nederland</option>
+              <option value="Kroatia">🇭🇷 Kroatia</option>
+              <option value="Italia">🇮🇹 Italia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q5: Toppscorer -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">6. Hvem blir toppscorer i turneringen?</div>
+          <div class="form-group">
+            <label for="q5">Navn på spiller</label>
+            <input type="text" id="q5" list="players" placeholder="Søk eller skriv..." onchange="savePrediction('q5', this.value)">
+            <datalist id="players">
+              <option value="Erling Haaland">🇳🇴 Erling Haaland (Vår jærbu-løve 🦁)</option>
+              <option value="Kylian Mbappé">🇫🇷 Kylian Mbappé (TGV-toget 🚄)</option>
+              <option value="Lionel Messi">🇦🇷 Lionel Messi (Pensjonist-magi 🪄)</option>
+              <option value="Harry Kane">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Harry Kane (Mr. Pålitelig ⚽)</option>
+              <option value="Jude Bellingham">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Jude Bellingham (Stjerneskuddet ⭐)</option>
+              <option value="Vinícius Júnior">🇧🇷 Vinícius Júnior (Samba speed 🕺)</option>
+              <option value="Cristiano Ronaldo">🇵🇹 Cristiano Ronaldo (Siiiuuu! 💪)</option>
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Q6: Gylden hanske -->
+        <div class="glass-card">
+          <span class="points-badge">5p</span>
+          <div class="question-text">7. Hvilken keeper blir kåret til den beste (Gyldene hanske)?</div>
+          <div class="form-group">
+            <label for="q6">Navn på keeper</label>
+            <input type="text" id="q6" list="keepers" placeholder="Søk eller skriv..." onchange="savePrediction('q6', this.value)">
+            <datalist id="keepers">
+              <option value="Ørjan Nyland">🇳🇴 Ørjan Nyland (Norges levende vegg 🧱)</option>
+              <option value="Emiliano Martínez">🇦🇷 Emiliano Martínez (Klassisk psykologisk krigføring 🤡)</option>
+              <option value="Mike Maignan">🇫🇷 Mike Maignan (Fransk kjempe 🇫🇷)</option>
+              <option value="Jordan Pickford">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Jordan Pickford (Roper mye, redder mer 🗣️)</option>
+              <option value="Unai Simón">🇪🇸 Unai Simón</option>
+              <option value="Alisson Becker">🇧🇷 Alisson Becker</option>
+            </datalist>
+          </div>
+        </div>
+
+        <!-- Q7: Flest røde kort -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">8. Hvilket lag får flest røde kort?</div>
+          <div class="form-group">
+            <label for="q7">Velg hissigste land</label>
+            <select id="q7" onchange="savePrediction('q7', this.value)">
+              <option value="">-- Velg Land --</option>
+              <option value="Uruguay">🇺🇾 Uruguay (Suarez biter fortsatt i ånden 🦷)</option>
+              <option value="Argentina">🇦🇷 Argentina (Klassisk fyrrig temperament 🌶️)</option>
+              <option value="Norge">🇳🇴 Norge (Særlig hvis Leo Østigård mister hodet 🤯)</option>
+              <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England (Tøffe taklinger for pub-æren 🍻)</option>
+              <option value="Brasil">🇧🇷 Brasil</option>
+              <option value="Frankrike">🇫🇷 Frankrike</option>
+              <option value="Spania">🇪🇸 Spania</option>
+              <option value="Tyskland">🇩🇪 Tyskland</option>
+              <option value="Portugal">🇵🇹 Portugal (Pepe-skolen lever videre 💥)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q8: Totalt antall mål -->
+        <div class="glass-card">
+          <span class="points-badge">15p</span>
+          <div class="question-text">9. Hvor mange mål blir scoret totalt i hele turneringen?</div>
+          <div class="form-group">
+            <label for="q8">Estimer antall mål</label>
+            <div class="range-container">
+              <input type="range" id="q8" min="100" max="250" value="172" oninput="updateRangeVal('q8', this.value)" onchange="savePrediction('q8', this.value)">
+              <span class="range-val" id="q8-val">172</span>
+            </div>
+            <div class="input-info-hint" id="q8-funny-hint">Merknad: <span class="funny-note">Som i Qatar (Moro for nøytrale!) ⚽</span></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- NORGE IN THE VM QUESTIONS -->
+      <h2 class="section-title">🇳🇴 Norge i VM (50 poeng max)</h2>
+      <div class="card-grid">
+
+        <!-- Q9: Irak - Norge -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">
+            10. Hva ble resultatet i Irak - Norge?
+            <button class="opponent-settings-btn" onclick="editOpponent(1)">⚙️ endre</button>
+          </div>
+          <div class="score-input-container">
+            <span class="score-team-label left" id="opp1-flag">🇮🇶 Irak</span>
+            <input type="number" id="q9_home" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(9)">
+            <span class="score-separator">-</span>
+            <input type="number" id="q9_away" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(9)">
+            <span class="score-team-label right">🇳🇴 Norge</span>
+          </div>
+          <div class="input-info-hint">Utfall: <span class="funny-note" id="q9-funny">Sett inn ditt tips!</span></div>
+        </div>
+
+        <!-- Q10: Norge - Senegal -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">
+            11. Hva blir resultatet Norge - Senegal?
+            <button class="opponent-settings-btn" onclick="editOpponent(2)">⚙️ endre</button>
+          </div>
+          <div class="score-input-container">
+            <span class="score-team-label left">🇳🇴 Norge</span>
+            <input type="number" id="q10_home" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(10)">
+            <span class="score-separator">-</span>
+            <input type="number" id="q10_away" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(10)">
+            <span class="score-team-label right" id="opp2-flag">🇸🇳 Senegal</span>
+          </div>
+          <div class="input-info-hint">Utfall: <span class="funny-note" id="q10-funny">Sett inn ditt tips!</span></div>
+        </div>
+
+        <!-- Q11: Norge - Frankrike -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">
+            12. Hva blir resultatet Norge - Frankrike?
+            <button class="opponent-settings-btn" onclick="editOpponent(3)">⚙️ endre</button>
+          </div>
+          <div class="score-input-container">
+            <span class="score-team-label left">🇳🇴 Norge</span>
+            <input type="number" id="q11_home" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(11)">
+            <span class="score-separator">-</span>
+            <input type="number" id="q11_away" min="0" max="9" class="score-input-box" placeholder="0" onchange="saveMatchScore(11)">
+            <span class="score-team-label right" id="opp3-flag">🇫🇷 Frankrike</span>
+          </div>
+          <div class="input-info-hint">Utfall: <span class="funny-note" id="q11-funny">Sett inn ditt tips!</span></div>
+        </div>
+
+        <!-- Q12: Norges exit-runde -->
+        <div class="glass-card">
+          <span class="points-badge">10p</span>
+          <div class="question-text">13. Hvor langt når Norge i turneringen?</div>
+          <div class="form-group">
+            <label for="q12">Velg Norges exit-runde (siste kamp, f.eks. gruppespill, 8. delsfinale etc)</label>
+            <select id="q12" onchange="savePrediction('q12', this.value)">
+              <option value="">-- Velg Siste Kamp / Exit-runde --</option>
+              <option value="Gruppespill">Gruppespill (Klassisk 'Nesten, men nei' 💔)</option>
+              <option value="8. delsfinale">8. delsfinale (Alt over dette er en nasjonaldag! 🇳🇴)</option>
+              <option value="Kvartfinale">Kvartfinale (Erling & Martin gjør mirakler 🧙‍♂️)</option>
+              <option value="Semifinale">Semifinale (Hele landet koker over! ☕)</option>
+              <option value="Taper finalen">Taper finalen (Sølv er fremdeles heroisk 🥈)</option>
+              <option value="Vinner VM">🥇 Verdensmester! (Haaland blir president! 👑)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Q13: Haaland-scoringer -->
+        <div class="glass-card">
+          <span class="points-badge">5p</span>
+          <div class="question-text">14. Hvor mange mål scorer Haaland?</div>
+          <div class="form-group">
+            <label for="q13">Estimert antall mål</label>
+            <div class="range-container">
+              <input type="range" id="q13" min="0" max="15" value="3" oninput="updateRangeVal('q13', this.value)" onchange="savePrediction('q13', this.value)">
+              <span class="range-val" id="q13-val">3</span>
+            </div>
+            <div class="input-info-hint" id="q13-funny-hint">Status: <span class="funny-note">Haaland-modus aktivert! ⚡🦁</span></div>
+          </div>
+        </div>
+
+        <!-- Q14: Totalt antall norske mål -->
+        <div class="glass-card">
+          <span class="points-badge">5p</span>
+          <div class="question-text">15. Totalt antall norske mål i turneringen</div>
+          <div class="form-group">
+            <label for="q14">Sats på antall mål</label>
+            <div class="range-container">
+              <input type="range" id="q14" min="0" max="25" value="5" oninput="updateRangeVal('q14', this.value)" onchange="savePrediction('q14', this.value)">
+              <span class="range-val" id="q14-val">5</span>
+            </div>
+            <div class="input-info-hint" id="norge-goals-suggestion">Tips: Basert på gruppetipsene dine har du lagt inn 0 gruppemål.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Q16 Submission Reminder Card -->
+      <div class="glass-card" style="margin-top: 32px; border: 1px solid rgba(255, 180, 0, 0.25); background: rgba(255, 180, 0, 0.04); box-shadow: 0 4px 30px rgba(255, 180, 0, 0.1);">
+        <span class="points-badge" style="background: linear-gradient(135deg, #ffb400, #ff8000); box-shadow: 0 0 10px rgba(255, 180, 0, 0.4); text-transform: uppercase; font-size: 0.7rem; font-weight: 800;">Innlevering</span>
+        <div class="question-text" style="font-size: 1.25rem; font-weight: 700; color: var(--tg-white); display: flex; align-items: center; gap: 8px;">
+          <span>16. Husk å levere inn dine svar!</span>
+        </div>
+        <div style="margin-top: 12px; color: var(--tg-light-blue); line-height: 1.6; font-size: 0.95rem;">
+          For å delta i konkurransen og kjempe om heder, ære og fete premier, må du enten:
+          <ul style="margin-left: 20px; margin-top: 8px; list-style-type: square; color: var(--tg-light-blue);">
+            <li>Legge inn en lenke til denne websiden i <strong>Git</strong>-repoet ditt, eller...</li>
+            <li>Ta en <strong>skjermdump</strong> av de utfylte svarene dine (gjerne med din unike poengberegning!) og send den på e-post til <a href="mailto:anniken.hegna@telenor.no" style="color: var(--tg-cyan); font-weight: 700; text-decoration: underline;">Anniken Hegna</a>.</li>
+          </ul>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px;">
+          <button class="btn btn-accent" onclick="window.print()" style="background: linear-gradient(135deg, var(--tg-cyan), var(--tg-blue)); display: inline-flex; align-items: center; gap: 8px; border: none; cursor: pointer;">
+            <span>📸</span> Ta skjermutskrift / PDF
+          </button>
+          <button class="btn" onclick="generateShareLink()" style="background: rgba(0, 200, 255, 0.15); border: 1px solid rgba(0, 200, 255, 0.3); color: var(--tg-cyan); display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <span>🔗</span> Generer delingslenke
+          </button>
+          <button class="btn" onclick="importShareCodePrompt()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--tg-white); display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+            <span>📥</span> Lim inn delingskode
+          </button>
+          <a href="mailto:anniken.hegna@telenor.no?subject=VM 2026 Quiz-tips&body=Hei Anniken,%0D%0A%0D%0AHer er mine svar på VM 2026 Quizen! Jeg har lagt ved en skjermdump.%0D%0A%0D%0AVennlig hilsen,%0D%0A" class="btn" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--tg-white); text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span>📧</span> Send e-post til Anniken
+          </a>
+        </div>
+      </div>
+
+      <!-- FLOATING UTILITY BAR -->
+      <div class="floating-bar">
+        <div class="floating-info">
+          <div class="floating-title">Din Progresjon</div>
+          <div class="floating-stats" id="progress-indicator">0 av 14 spørsmål besvart</div>
+        </div>
+        <button class="btn btn-accent" onclick="switchTab('scoreboard')">👉 Se Live Poeng</button>
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         TAB 2: LIVE SCOREBOARD & FASIT (SCORING)
+         ========================================== -->
+    <div id="tab-scoreboard" class="tab-content">
+      
+      <div class="dashboard-grid">
+        
+        <!-- SIDEBAR SUMMARY -->
+        <div class="scoreboard-summary">
+          
+          <div class="circular-progress-card">
+            <h3>Dine Poeng</h3>
+            <div style="position: relative; display: flex; align-items: center; justify-content: center; margin-top: 20px;">
+              <svg class="progress-svg">
+                <circle cx="90" cy="90" r="70" class="progress-bg-circle"/>
+                <circle cx="90" cy="90" r="70" class="progress-fg-circle" id="score-ring"/>
+              </svg>
+              <div class="progress-text-container">
+                <span class="points-number" id="calc-points">0</span>
+                <span class="points-max">av 150 poeng</span>
+              </div>
+            </div>
+            <div class="points-verdict" id="score-verdict">Fortsett å tippe!</div>
+            <div style="font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 8px;" id="correct-count-text">0 av 14 riktige</div>
+          </div>
+
+          <div class="glass-card" style="padding: 16px;">
+            <h4 style="color: var(--tg-light-blue); margin-bottom: 12px; font-size: 0.9rem;">MORSOMME UTILITY VERKTØY</h4>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 12px;" onclick="simulatePerfectScore()">🏆 Sett full pott (Demomodus!)</button>
+              <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 12px;" onclick="simulateRandomFasit()">🎲 Generer tilfeldig Fasit</button>
+              <button class="btn btn-secondary" style="font-size: 0.8rem; padding: 8px 12px;" onclick="resetFasit()">🔄 Nullstill fasit</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TABLE SECTION -->
+        <div class="scoreboard-table-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+            <div>
+              <h2 style="font-size: 1.3rem; font-weight: 700;">Resultatliste & Fasit - <span id="scoreboard-participant-name" style="color: var(--tg-telenor-blue);">Deltaker</span></h2>
+              <p style="font-size: 0.8rem; color: var(--tg-light-blue);">Tast inn fasiten under for å sjekke hvor mange poeng du har oppnådd.</p>
+            </div>
+            <button class="btn btn-primary" style="padding: 8px 16px; font-size: 0.85rem;" onclick="copyTipsToFasit()">Kopier mine tips til fasit</button>
+          </div>
+
+          <table class="sc-table">
+            <thead>
+              <tr>
+                <th>Spørsmål</th>
+                <th>Ditt tips</th>
+                <th>Faktisk Fasit</th>
+                <th>Poeng</th>
+              </tr>
+            </thead>
+            <tbody id="scoreboard-table-body">
+              <!-- Dynamically generated rows -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ==========================================
+         TAB 3: VM-ASSISTENT (AI CHATBOT)
+         ========================================== -->
+    <div id="tab-assistant" class="tab-content">
+      
+      <div style="max-width: 800px; margin: 0 auto;">
+        
+        <div class="chat-container">
+          <div class="chat-header">
+            <!-- Telenor Propeller SVG mini -->
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="2.5" fill="#00C8FF"/>
+              <path d="M12 4c-1.5 0-3 1-3.5 2.5C10 7.5 11 9 12 10c1-1 2-2.5 3.5-3.5C15 5 13.5 4 12 4z" fill="#00C8FF"/>
+              <path d="M20 12c0-1.5-1-3-2.5-3.5C16.5 10 15 11 14 12c1 1 2.5 2 3.5 3.5C19 15 20 13.5 20 12z" fill="#2954FF"/>
+            </svg>
+            <div class="chat-status">
+              <h3>Telenor VM-Assistent</h3>
+              <span><span class="status-dot green"></span> Påkoblet — AI-NLP Engine v1.4</span>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chat-box">
+            <div class="message bot">
+              Hei! ⚽ Jeg er din Telenor VM-assistent, utviklet spesielt for quizen vår i <strong>Strategi & Forretningsutvikling</strong>.<br><br>
+              Jeg kan hjelpe deg med å besvare spørsmål om turneringen, forklare poengfordelingen eller gi deg historisk statistikk. 
+              <br><br>Klikk på et av forslagene under, eller skriv ditt eget spørsmål i feltet!
+            </div>
+          </div>
+
+          <!-- Suggested chips -->
+          <div class="chip-container">
+            <button class="chip" onclick="askPredefined('Hvordan fungerer poengene?')">💡 Hvordan fungerer poengene?</button>
+            <button class="chip" onclick="askPredefined('Hvem er favoritter i VM?')">⭐ Hvem er favoritter?</button>
+            <button class="chip" onclick="askPredefined('Hva om Norge ryker ut i gruppespillet?')">🇳🇴 Norges exit-runde?</button>
+            <button class="chip" onclick="askPredefined('Hva spiser Haaland?')">🥩 Haalands super-diett?</button>
+            <button class="chip" onclick="askPredefined('Hvordan får jeg 100 poeng fra juryen?')">✨ 100 poeng fra juryen?</button>
+          </div>
+
+          <div class="chat-input-bar">
+            <input type="text" id="chat-input" class="chat-input" placeholder="Still meg et spørsmål om VM-quizen..." onkeydown="if(event.key === 'Enter') sendUserMessage()">
+            <button class="btn btn-primary" onclick="sendUserMessage()">Send 🚀</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+       ========================================== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-left">
+        <span>Telenor Norge B2B Mobile</span>
+        <span style="opacity: 0.3">•</span>
+        <span>Strategi & Forretningsutvikling</span>
+      </div>
+      <div class="footer-right">
+        <!-- Telenor Propeller Logo SVG -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="opacity: 0.7;">
+          <circle cx="12" cy="12" r="2.5" fill="#00C8FF"/>
+          <path d="M12 4c-1.5 0-3 1-3.5 2.5C10 7.5 11 9 12 10c1-1 2-2.5 3.5-3.5C15 5 13.5 4 12 4z" fill="#00C8FF"/>
+          <path d="M20 12c0-1.5-1-3-2.5-3.5C16.5 10 15 11 14 12c1 1 2.5 2 3.5 3.5C19 15 20 13.5 20 12z" fill="#2954FF"/>
+          <path d="M12 20c1.5 0 3-1 3.5-2.5C14 16.5 13 15 12 14c-1 1-2 2.5-3.5 3.5C9 19 10.5 20 12 20z" fill="#00C8FF"/>
+          <path d="M4 12c0 1.5 1 3 2.5 3.5C7.5 14 9 13 10 12 9 11 7.5 10 6.5 8.5 5 9 4 10.5 4 12z" fill="#2954FF"/>
+        </svg>
+        <span>Sensitivity: Internal</span>
+        <span style="opacity: 0.3">•</span>
+        <span>Side 1 av 1</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JAVASCRIPT LOGIC WITH CONFETTI ENGINE
+       ========================================== -->
+  <script>
+    // ==========================================
+    // CONFETTI PARTICLE SYSTEM (NATIVE CANVAS)
+    // ==========================================
+    const canvas = document.getElementById("confetti-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let confettiActive = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    class ConfettiParticle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * -canvas.height - 20;
+        this.size = Math.random() * 8 + 6;
+        this.color = ["#00C8FF", "#2954FF", "#FF2483", "#FFC700", "#00D28A", "#FFFFFF"][Math.floor(Math.random() * 6)];
+        this.speedY = Math.random() * 3 + 4;
+        this.speedX = Math.random() * 2 - 1;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = Math.random() * 4 - 2;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y / 30) * 0.5;
+        this.rotation += this.rotationSpeed;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+        ctx.restore();
+      }
+    }
+
+    function triggerConfetti() {
+      particles = [];
+      for (let i = 0; i < 150; i++) {
+        particles.push(new ConfettiParticle());
+      }
+      if (!confettiActive) {
+        confettiActive = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+        if (p.y < canvas.height) alive = true;
+      });
+
+      if (alive) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiActive = false;
+      }
+    }
+
+    // ==========================================
+    // DATA CONFIGURATION
+    // ==========================================
+    let opponents = {
+      1: { name: "Irak", flag: "🇮🇶" },
+      2: { name: "Senegal", flag: "🇸🇳" },
+      3: { name: "Frankrike", flag: "🇫🇷" }
+    };
+
+    const questionsMeta = [
+      { id: "q1", title: "2. Hvilket land vinner fotball VM for menn 2026?", points: 20, type: "select" },
+      { id: "q2", title: "3. Hvem taper finalen?", points: 10, type: "select" },
+      { id: "q3", title: "4. Hva blir finaleresultatet etter fulltid?", points: 20, type: "score" },
+      { id: "q4", title: "5. Hvilket lag vinner bronsefinalen?", points: 10, type: "select" },
+      { id: "q5", title: "6. Hvem blir toppscorer i turneringen?", points: 10, type: "text" },
+      { id: "q6", title: "7. Hvilken keeper blir kåret til den beste (Gyldene hanske)?", points: 5, type: "text" },
+      { id: "q7", title: "8. Hvilket lag får flest røde kort?", points: 10, type: "select" },
+      { id: "q8", title: "9. Hvor mange mål blir scoret totalt i hele turneringen?", points: 15, type: "number" },
+      { id: "q9", title: "10. Hva ble resultatet i Irak - Norge?", points: 10, type: "match", matchIndex: 1 },
+      { id: "q10", title: "11. Hva blir resultatet Norge - Senegal?", points: 10, type: "match", matchIndex: 2 },
+      { id: "q11", title: "12. Hva blir resultatet Norge - Frankrike?", points: 10, type: "match", matchIndex: 3 },
+      { id: "q12", title: "13. Hvor langt når Norge i turneringen?", points: 10, type: "select" },
+      { id: "q13", title: "14. Hvor mange mål scorer Haaland?", points: 5, type: "number" },
+      { id: "q14", title: "15. Totalt antall norske mål i turneringen", points: 5, type: "number" }
+    ];
+
+    let predictions = {};
+    let fasit = {};
+
+    // ==========================================
+    // INITIALIZATION & LOCALSTORAGE
+    // ==========================================
+    window.onload = function() {
+      loadOpponents();
+      loadParticipantName();
+      loadPredictions();
+      loadFasit();
+      checkSharedLink();
+      updateCompletionTracker();
+      renderScoreboardTable();
+      recalculateScores();
+    };
+
+    function saveParticipantName(value) {
+      localStorage.setItem("vm_participant_name", value);
+      updateScoreboardName();
+    }
+
+    function loadParticipantName() {
+      const stored = localStorage.getItem("vm_participant_name");
+      if (stored) {
+        document.getElementById("participant-name").value = stored;
+      }
+      updateScoreboardName();
+    }
+
+    function updateScoreboardName() {
+      const stored = localStorage.getItem("vm_participant_name") || "Deltaker";
+      const el = document.getElementById("scoreboard-participant-name");
+      if (el) {
+        el.innerText = stored;
+      }
+    }
+
+    function loadOpponents() {
+      const stored = localStorage.getItem("vm_opponents");
+      if (stored) {
+        opponents = JSON.parse(stored);
+      }
+      refreshOpponentDOM();
+    }
+
+    function refreshOpponentDOM() {
+      document.getElementById("opp1-label").innerText = opponents[1].name;
+      document.getElementById("opp1-flag").innerText = opponents[1].flag + " " + opponents[1].name;
+      document.getElementById("opp2-label").innerText = opponents[2].name;
+      document.getElementById("opp2-flag").innerText = opponents[2].flag + " " + opponents[2].name;
+      document.getElementById("opp3-label").innerText = opponents[3].name;
+      document.getElementById("opp3-flag").innerText = opponents[3].flag + " " + opponents[3].name;
+      updateFinalScoreLabels();
+    }
+
+    function editOpponent(index) {
+      const current = opponents[index];
+      const name = prompt(`Skriv inn navnet på motstander ${index}:`, current.name);
+      if (name && name.trim()) {
+        const flag = prompt(`Angi flagg-emoji for ${name.trim()} (f.eks 🇩🇪, 🇫🇷, 🇪🇸):`, current.flag) || "🏳️";
+        opponents[index] = { name: name.trim(), flag: flag.trim() };
+        localStorage.setItem("vm_opponents", JSON.stringify(opponents));
+        refreshOpponentDOM();
+        renderScoreboardTable();
+        recalculateScores();
+      }
+    }
+
+    function loadPredictions() {
+      const stored = localStorage.getItem("vm_predictions");
+      if (stored) {
+        predictions = JSON.parse(stored);
+        
+        Object.keys(predictions).forEach(id => {
+          if (id === "q3") {
+            const parts = predictions[id].split("-");
+            document.getElementById("q3_home").value = parts[0];
+            document.getElementById("q3_away").value = parts[1];
+          } else if (id === "q9" || id === "q10" || id === "q11") {
+            const parts = predictions[id].split("-");
+            document.getElementById(`${id}_home`).value = parts[0];
+            document.getElementById(`${id}_away`).value = parts[1];
+          } else {
+            const el = document.getElementById(id);
+            if (el) {
+              el.value = predictions[id];
+              if (el.type === "range") {
+                updateRangeVal(id, predictions[id]);
+              }
+            }
+          }
+        });
+      }
+      updateFinalScoreLabels();
+      calculateSuggestedNorwayGoals();
+    }
+
+    function loadFasit() {
+      const stored = localStorage.getItem("vm_fasit");
+      if (stored) {
+        fasit = JSON.parse(stored);
+      }
+    }
+
+    function updateCompletionTracker() {
+      let answeredCount = 0;
+      const uniqueIds = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11", "q12", "q13", "q14"];
+      
+      uniqueIds.forEach(id => {
+        if (id === "q3") {
+          const home = document.getElementById("q3_home").value;
+          const away = document.getElementById("q3_away").value;
+          if (home !== "" && away !== "") answeredCount++;
+        } else if (id === "q9" || id === "q10" || id === "q11") {
+          const home = document.getElementById(`${id}_home`).value;
+          const away = document.getElementById(`${id}_away`).value;
+          if (home !== "" && away !== "") answeredCount++;
+        } else {
+          const val = predictions[id];
+          if (val && val !== "") answeredCount++;
+        }
+      });
+
+      const trackerDot = document.getElementById("completion-dot");
+      const trackerText = document.getElementById("completion-text");
+      const floatStats = document.getElementById("progress-indicator");
+
+      const txt = `${answeredCount} av 14 besvart`;
+      trackerText.innerText = txt;
+      if (floatStats) floatStats.innerText = txt;
+
+      if (answeredCount === 14) {
+        trackerDot.classList.add("complete");
+      } else {
+        trackerDot.classList.remove("complete");
+      }
+    }
+
+    // ==========================================
+    // INPUT SAVE EVENTS (WITH HUMOR NOTES)
+    // ==========================================
+    function savePrediction(id, value) {
+      predictions[id] = value;
+      localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+      updateCompletionTracker();
+      
+      if (id === "q1" || id === "q2") {
+        updateFinalScoreLabels();
+      }
+      
+      recalculateScores();
+    }
+
+    function updateRangeVal(id, val) {
+      const valEl = document.getElementById(`${id}-val`);
+      if (valEl) valEl.innerText = val;
+
+      // Dynamic humorous notes for sliders
+      if (id === "q8") {
+        const hint = document.getElementById("q8-funny-hint");
+        let txt = "Merknad: ";
+        if (val < 130) txt += "<span class='funny-note'>Kjedelig forsvarsfotball 🥱</span>";
+        else if (val < 160) txt += "<span class='funny-note'>Grei underholdning 🍿</span>";
+        else if (val < 190) txt += "<span class='funny-note'>Fotballfest! (Som i Qatar!) ⚽</span>";
+        else if (val < 220) txt += "<span class='funny-note'>Spinnvilt! Keepere på ferie? 🏖️</span>";
+        else txt += "<span class='funny-note'>Tippeligaspill uten forsvar 🌪️</span>";
+        hint.innerHTML = txt;
+      }
+
+      if (id === "q13") {
+        const hint = document.getElementById("q13-funny-hint");
+        let txt = "Status: ";
+        if (val == 0) txt += "<span class='funny-note'>Skadet på Liseberg? 🚑</span>";
+        else if (val <= 2) txt += "<span class='funny-note'>Standard dager på kontoret 🧘</span>";
+        else if (val <= 5) txt += "<span class='funny-note'>Haaland-modus aktivert! ⚡🦁</span>";
+        else if (val <= 8) txt += "<span class='funny-note'>Hattrick-garanti! 🎩⚽</span>";
+        else txt += "<span class='funny-note'>Erling til president! 👑👑</span>";
+        hint.innerHTML = txt;
+      }
+    }
+
+    function updateFinalScoreLabels() {
+      const winVal = document.getElementById("q1").value.split(" (")[0] || "Finalist 1";
+      const loseVal = document.getElementById("q2").value.split(" (")[0] || "Finalist 2";
+      
+      const leftLabel = document.getElementById("finalist-left-label");
+      const rightLabel = document.getElementById("finalist-right-label");
+      
+      if (leftLabel) leftLabel.innerText = winVal;
+      if (rightLabel) rightLabel.innerText = loseVal;
+    }
+
+    function saveFinalScore() {
+      const home = document.getElementById("q3_home").value;
+      const away = document.getElementById("q3_away").value;
+      if (home !== "" && away !== "") {
+        predictions["q3"] = `${home}-${away}`;
+      } else {
+        delete predictions["q3"];
+      }
+      localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+      updateCompletionTracker();
+      recalculateScores();
+    }
+
+    function saveMatchScore(qIndex) {
+      const home = document.getElementById(`q${qIndex}_home`).value;
+      const away = document.getElementById(`q${qIndex}_away`).value;
+      
+      const funnyHint = document.getElementById(`q${qIndex}-funny`);
+      if (funnyHint) {
+        if (home !== "" && away !== "") {
+          const hNum = Number(home);
+          const aNum = Number(away);
+          let norgeWon = false;
+          let norgeLost = false;
+          if (qIndex === 9) { // Irak - Norge (Norge is away)
+            norgeWon = aNum > hNum;
+            norgeLost = aNum < hNum;
+          } else { // Norge is home
+            norgeWon = hNum > aNum;
+            norgeLost = hNum < aNum;
+          }
+          
+          if (norgeWon) funnyHint.innerHTML = "Seier til Norge! 🥳🎉";
+          else if (norgeLost) funnyHint.innerHTML = `Tap... Vi skylder på dommeren! 👨‍🦯`;
+          else funnyHint.innerHTML = "Uavgjort. Greit nok! 🤝";
+        } else {
+          funnyHint.innerText = "Sett inn ditt tips!";
+        }
+      }
+
+      if (home !== "" && away !== "") {
+        predictions[`q${qIndex}`] = `${home}-${away}`;
+      } else {
+        delete predictions[`q${qIndex}`];
+      }
+      localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+      updateCompletionTracker();
+      calculateSuggestedNorwayGoals();
+      recalculateScores();
+    }
+
+    function calculateSuggestedNorwayGoals() {
+      let groupGoals = 0;
+      let hasGoals = false;
+      [9, 10, 11].forEach(q => {
+        const val = predictions[`q${q}`];
+        if (val) {
+          const parts = val.split("-");
+          const homeG = parseInt(parts[0]) || 0;
+          const awayG = parseInt(parts[1]) || 0;
+          if (q === 9) {
+            groupGoals += awayG; // Norge is away
+          } else {
+            groupGoals += homeG; // Norge is home
+          }
+          hasGoals = true;
+        }
+      });
+      
+      const hint = document.getElementById("norge-goals-suggestion");
+      if (hint) {
+        if (hasGoals) {
+          hint.innerHTML = `<strong>Telenor-tips:</strong> Dine 3 gruppespilltips gir summen <strong>${groupGoals} mål</strong>. Hvis du tror Norge går videre fra gruppen, vil de score mer!`;
+        } else {
+          hint.innerText = "Tips: Basert på gruppetipsene dine har du lagt inn 0 gruppemål.";
+        }
+      }
+    }
+
+    // ==========================================
+    // TAB SWITCHER
+    // ==========================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+
+      document.getElementById(`tab-${tabName}`).classList.add("active");
+      
+      const btnIndex = tabName === 'tips' ? 0 : tabName === 'scoreboard' ? 1 : 2;
+      document.querySelectorAll(".tab-btn")[btnIndex].classList.add("active");
+
+      if (tabName === 'scoreboard') {
+        renderScoreboardTable();
+        recalculateScores();
+      }
+    }
+
+    // ==========================================
+    // SCORING ENGINE LOGIC
+    // ==========================================
+    function renderScoreboardTable() {
+      const tbody = document.getElementById("scoreboard-table-body");
+      tbody.innerHTML = "";
+
+      questionsMeta.forEach(q => {
+        let predictedDisp = "—";
+        let actualVal = fasit[q.id] || "";
+        
+        if (q.id === "q3") {
+          const home = document.getElementById("q3_home").value;
+          const away = document.getElementById("q3_away").value;
+          const winName = document.getElementById("q1").value.split(" (")[0] || "Lag A";
+          const loseName = document.getElementById("q2").value.split(" (")[0] || "Lag B";
+          if (home !== "" && away !== "") predictedDisp = `${winName} ${home} - ${away} ${loseName}`;
+        } else if (q.id === "q9" || q.id === "q10" || q.id === "q11") {
+          const mIdx = q.matchIndex;
+          const home = document.getElementById(`${q.id}_home`).value;
+          const away = document.getElementById(`${q.id}_away`).value;
+          if (home !== "" && away !== "") {
+            if (q.id === "q9") {
+              predictedDisp = `${opponents[mIdx].name} ${home} - ${away} Norge`;
+            } else {
+              predictedDisp = `Norge ${home} - ${away} ${opponents[mIdx].name}`;
+            }
+          }
+        } else {
+          const rawVal = predictions[q.id] || "";
+          predictedDisp = rawVal.split(" (")[0] || "—";
+        }
+
+        const tr = document.createElement("tr");
+        
+        const tdTitle = document.createElement("td");
+        tdTitle.innerHTML = `<span class="sc-title">${q.title}</span><div style="font-size:0.7rem; color: var(--tg-light-blue); margin-top:2px;">Maksimum ${q.points} poeng</div>`;
+        tr.appendChild(tdTitle);
+
+        const tdTips = document.createElement("td");
+        tdTips.innerText = predictedDisp;
+        tr.appendChild(tdTips);
+
+        const tdFasit = document.createElement("td");
+        if (q.type === "select") {
+          let optsHTML = `<option value="">-- Sett Fasit --</option>`;
+          const countries = ["Norge", "Sverige", "Argentina", "Frankrike", "Brasil", "England", "Spania", "Tyskland", "Portugal", "Nederland", "Kroatia", "Italia"];
+          countries.forEach(c => {
+            optsHTML += `<option value="${c}" ${actualVal === c ? 'selected' : ''}>${c}</option>`;
+          });
+          tdFasit.innerHTML = `<select class="grade-input-box" onchange="saveFasitVal('${q.id}', this.value)">${optsHTML}</select>`;
+        } else if (q.type === "score") {
+          const parts = actualVal ? actualVal.split("-") : ["", ""];
+          tdFasit.innerHTML = `
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input type="number" class="grade-input-box" style="width:45px; padding:4px;" placeholder="0" value="${parts[0]}" onchange="saveFasitScore('${q.id}', 0, this.value)">
+              <span>-</span>
+              <input type="number" class="grade-input-box" style="width:45px; padding:4px;" placeholder="0" value="${parts[1]}" onchange="saveFasitScore('${q.id}', 1, this.value)">
+            </div>
+          `;
+        } else if (q.type === "match") {
+          const parts = actualVal ? actualVal.split("-") : ["", ""];
+          tdFasit.innerHTML = `
+            <div style="display:flex; align-items:center; gap:4px;">
+              <input type="number" class="grade-input-box" style="width:45px; padding:4px;" placeholder="H" value="${parts[0]}" onchange="saveFasitScore('${q.id}', 0, this.value)">
+              <span>-</span>
+              <input type="number" class="grade-input-box" style="width:45px; padding:4px;" placeholder="B" value="${parts[1]}" onchange="saveFasitScore('${q.id}', 1, this.value)">
+            </div>
+          `;
+        } else if (q.type === "number") {
+          tdFasit.innerHTML = `<input type="number" class="grade-input-box" style="width:80px;" placeholder="Antall" value="${actualVal}" onchange="saveFasitVal('${q.id}', this.value)">`;
+        } else {
+          tdFasit.innerHTML = `<input type="text" class="grade-input-box" placeholder="Spillernavn" value="${actualVal}" onchange="saveFasitVal('${q.id}', this.value)">`;
+        }
+        tr.appendChild(tdFasit);
+
+        const tdPoints = document.createElement("td");
+        tdPoints.innerHTML = `<span class="sc-points-badge zero" id="badge-${q.id}">0p</span>`;
+        tr.appendChild(tdPoints);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveFasitVal(id, value) {
+      if (value === "") {
+        delete fasit[id];
+      } else {
+        fasit[id] = value;
+      }
+      localStorage.setItem("vm_fasit", JSON.stringify(fasit));
+      recalculateScores();
+    }
+
+    function saveFasitScore(id, partIndex, val) {
+      let current = fasit[id] || "-";
+      let parts = current.split("-");
+      if (parts.length < 2) parts = ["", ""];
+      
+      parts[partIndex] = val;
+      
+      if (parts[0] !== "" && parts[1] !== "") {
+        fasit[id] = `${parts[0]}-${parts[1]}`;
+      } else {
+        delete fasit[id];
+      }
+      localStorage.setItem("vm_fasit", JSON.stringify(fasit));
+      recalculateScores();
+    }
+
+    function recalculateScores() {
+      let totalAccumulated = 0;
+      let correctAnswers = 0;
+
+      questionsMeta.forEach(q => {
+        let earnedPoints = 0;
+        const rawUserPrediction = predictions[q.id] || "";
+        const userPrediction = rawUserPrediction.split(" (")[0]; // Remove humor descriptions
+        const actualResult = fasit[q.id];
+
+        const badge = document.getElementById(`badge-${q.id}`);
+
+        if (userPrediction && actualResult) {
+          if (q.type === "match") {
+            const uParts = userPrediction.split("-").map(Number);
+            const aParts = actualResult.split("-").map(Number);
+
+            const uDiff = uParts[0] - uParts[1];
+            const aDiff = aParts[0] - aParts[1];
+
+            const uOutcome = uDiff > 0 ? "H" : uDiff < 0 ? "B" : "U";
+            const aOutcome = aDiff > 0 ? "H" : aDiff < 0 ? "B" : "U";
+
+            if (uParts[0] === aParts[0] && uParts[1] === aParts[1]) {
+              earnedPoints = q.points; // 10p exact score
+              correctAnswers++;
+            } else if (uOutcome === aOutcome) {
+              earnedPoints = 5; // 5p for correct H/U/B
+            }
+          } else if (q.type === "score") {
+            if (userPrediction === actualResult) {
+              earnedPoints = q.points;
+              correctAnswers++;
+            }
+          } else {
+            if (String(userPrediction).trim().toLowerCase() === String(actualResult).trim().toLowerCase()) {
+              earnedPoints = q.points;
+              correctAnswers++;
+            }
+          }
+        }
+
+        totalAccumulated += earnedPoints;
+
+        if (badge) {
+          if (earnedPoints > 0) {
+            badge.innerText = `+${earnedPoints}p`;
+            badge.className = "sc-points-badge positive";
+          } else {
+            badge.innerText = "0p";
+            badge.className = "sc-points-badge zero";
+          }
+        }
+      });
+
+      const scoreTxt = document.getElementById("calc-points");
+      const correctTxt = document.getElementById("correct-count-text");
+      const verdictTxt = document.getElementById("score-verdict");
+      const ring = document.getElementById("score-ring");
+
+      if (scoreTxt) scoreTxt.innerText = totalAccumulated;
+      if (correctTxt) correctTxt.innerText = `${correctAnswers} av 14 fullstendig riktige`;
+
+      if (ring) {
+        const pct = Math.min(100, Math.max(0, (totalAccumulated / 150) * 100));
+        const offset = 440 - (440 * pct) / 100;
+        ring.style.strokeDashoffset = offset;
+      }
+
+      if (verdictTxt) {
+        if (totalAccumulated === 0) verdictTxt.innerText = "Tast inn fasiten!";
+        else if (totalAccumulated < 30) verdictTxt.innerText = "En grei start! 🌱";
+        else if (totalAccumulated < 75) verdictTxt.innerText = "Godt fotballhode! ⚽";
+        else if (totalAccumulated < 120) verdictTxt.innerText = "Forrykende resultat! 🔥";
+        else if (totalAccumulated < 150) verdictTxt.innerText = "Fotballgeni! 🧠✨";
+        else {
+          verdictTxt.innerText = "PERFEKT SCORE! 🏆👑";
+          triggerConfetti(); // Trigger confetti on 150p!
+        }
+      }
+    }
+
+    // ==========================================
+    // UTILITY METHODS FOR DEMO & TESTING
+    // ==========================================
+    function copyTipsToFasit() {
+      fasit = {};
+      Object.keys(predictions).forEach(key => {
+        fasit[key] = predictions[key].split(" (")[0];
+      });
+      localStorage.setItem("vm_fasit", JSON.stringify(fasit));
+      renderScoreboardTable();
+      recalculateScores();
+      triggerConfetti(); // Confetti on copy!
+    }
+
+    function resetFasit() {
+      fasit = {};
+      localStorage.removeItem("vm_fasit");
+      renderScoreboardTable();
+      recalculateScores();
+    }
+
+    function simulatePerfectScore() {
+      predictions = {
+        q1: "Norge",
+        q2: "Frankrike",
+        q3: "2-1",
+        q4: "Brasil",
+        q5: "Erling Haaland",
+        q6: "Ørjan Nyland",
+        q7: "Argentina",
+        q8: "172",
+        q9: "1-3",
+        q10: "1-1",
+        q11: "2-1",
+        q12: "Vinner VM",
+        q13: "9",
+        q14: "13"
+      };
+      localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+      
+      fasit = {};
+      Object.keys(predictions).forEach(key => {
+        fasit[key] = predictions[key];
+      });
+      localStorage.setItem("vm_fasit", JSON.stringify(fasit));
+      
+      loadPredictions();
+      renderScoreboardTable();
+      recalculateScores();
+      triggerConfetti(); // Confetti blast!
+    }
+
+    function simulateRandomFasit() {
+      const winnerCountries = ["Argentina", "Brasil", "England", "Frankrike", "Spania", "Tyskland", "Portugal", "Norge"];
+      const r_winner = winnerCountries[Math.floor(Math.random() * winnerCountries.length)];
+      let r_runner;
+      do {
+        r_runner = winnerCountries[Math.floor(Math.random() * winnerCountries.length)];
+      } while (r_winner === r_runner);
+
+      fasit = {
+        q1: r_winner,
+        q2: r_runner,
+        q3: `${Math.floor(Math.random()*4)}-${Math.floor(Math.random()*3)}`,
+        q4: winnerCountries[Math.floor(Math.random() * winnerCountries.length)],
+        q5: Math.random() > 0.5 ? "Erling Haaland" : "Kylian Mbappé",
+        q6: Math.random() > 0.5 ? "Ørjan Nyland" : "Emiliano Martínez",
+        q7: winnerCountries[Math.floor(Math.random() * winnerCountries.length)],
+        q8: String(150 + Math.floor(Math.random()*40)),
+        q9: `${Math.floor(Math.random()*3)}-${Math.floor(Math.random()*3)}`,
+        q10: `${Math.floor(Math.random()*3)}-${Math.floor(Math.random()*3)}`,
+        q11: `${Math.floor(Math.random()*3)}-${Math.floor(Math.random()*3)}`,
+        q12: ["Gruppespill", "8. delsfinale", "Kvartfinale", "Semifinale", "Taper finalen", "Vinner VM"][Math.floor(Math.random()*6)],
+        q13: String(Math.floor(Math.random()*8)),
+        q14: String(Math.floor(Math.random()*12))
+      };
+      
+      localStorage.setItem("vm_fasit", JSON.stringify(fasit));
+      renderScoreboardTable();
+      recalculateScores();
+    }
+
+    // ==========================================
+    // VM ASSISTENT (AI CHAT ENGINE WITH JOKES)
+    // ==========================================
+    function askPredefined(question) {
+      appendChatMessage(question, 'user');
+      processBotResponse(question);
+    }
+
+    function sendUserMessage() {
+      const input = document.getElementById("chat-input");
+      const msg = input.value.trim();
+      if (msg) {
+        appendChatMessage(msg, 'user');
+        input.value = "";
+        processBotResponse(msg);
+      }
+    }
+
+    function appendChatMessage(text, sender) {
+      const box = document.getElementById("chat-box");
+      const msgDiv = document.createElement("div");
+      msgDiv.className = `message ${sender}`;
+      msgDiv.innerHTML = text;
+      box.appendChild(msgDiv);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function processBotResponse(query) {
+      setTimeout(() => {
+        let reply = "";
+        const qNorm = query.toLowerCase();
+
+        if (qNorm.includes("poeng") || qNorm.includes("score") || qNorm.includes("regler") || qNorm.includes("funger")) {
+          reply = `
+            Her har du en kjapp oversikt over poengene. Det er totalt 150 poeng tilgjengelig for VM-resultatene:<br>
+            <table class="chat-widget-table">
+              <thead>
+                <tr>
+                  <th>Spørsmål</th>
+                  <th>Maks Poeng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Vinner av VM (Spm 2)</td>
+                  <td><strong>20p</strong></td>
+                </tr>
+                <tr>
+                  <td>Taper av finalen (Spm 3)</td>
+                  <td><strong>10p</strong></td>
+                </tr>
+                <tr>
+                  <td>Eksakt finaleresultat (Spm 4)</td>
+                  <td><strong>20p</strong></td>
+                </tr>
+                <tr>
+                  <td>3 gruppekamper for Norge (Spm 10-12)</td>
+                  <td><strong>10p hver</strong> (eller 5p for H/U/B)</td>
+                </tr>
+                <tr>
+                  <td>Norges exit-runde (Spm 13)</td>
+                  <td><strong>10p</strong></td>
+                </tr>
+                <tr>
+                  <td>Haaland-mål & totalmål (Spm 14-15)</td>
+                  <td><strong>5p hver</strong></td>
+                </tr>
+              </tbody>
+            </table>
+            <br><em>I tillegg gir selve quizen opptil 100 poeng fra juryen. Det betyr at du kan vinne hele konkurransen her og nå! 🥳</em>
+          `;
+        } else if (qNorm.includes("vinner") || qNorm.includes("favoritt") || qNorm.includes("hvem") && qNorm.includes("vm")) {
+          reply = `
+            Våre oddsanalytikere i <strong>Strategi & Forretningsutvikling</strong> har analysert stallene. Slik ser favorittene ut:<br>
+            <ol style="margin-left: 20px; margin-top: 8px;">
+              <li>🇦🇷 <strong>Argentina</strong> (15% sjanse) - Messi spiller gjerne på rullator om han må! 👴</li>
+              <li>🇫🇷 <strong>Frankrike</strong> (14%) - Mbappé løper raskere enn Telenor 5G! 🚄</li>
+              <li>🇧🇷 <strong>Brasil</strong> (13%) - Alltid lekne, men tåler de trøndersk regnvær? 🌧️</li>
+              <li>🇳🇴 <strong>Norge</strong> (8%) - Vår interne favoritt! Tipp Norge, så blir du enten rik eller en ekte patriot! 🇳🇴</li>
+            </ol>
+          `;
+        } else if (qNorm.includes("norge") || qNorm.includes("gruppespill") || qNorm.includes("exit")) {
+          reply = `
+            Norge spiller mot <strong>${opponents[1].name} ${opponents[1].flag}</strong>, <strong>${opponents[2].name} ${opponents[2].flag}</strong>, og <strong>${opponents[3].name} ${opponents[3].flag}</strong> i gruppespillet.<br><br>
+            For hver kamp får du hele <strong>10 poeng</strong> hvis du tipper eksakt resultat! Skulle du bomme litt, men gjette riktig vinner (H/U/B), får du likevel <strong>5 poeng i trøst</strong>.<br><br>
+            Husk også å gjette når vi ryker ut (Spørsmål 13). Tror du vi vinner hele greia? Erling til president! 👑
+          `;
+        } else if (qNorm.includes("haaland") || qNorm.includes("mål") || qNorm.includes("scoring") || qNorm.includes("diett") || qNorm.includes("spiser")) {
+          reply = `
+            🥩 <strong>Erling Braut Haalands super-diett:</strong><br>
+            For å dunke inn mål på bestilling spiser han kumelk, lever og hjerte fra jærske kuer! 🐄<br><br>
+            Hvis du tror denne dietten fungerer i VM, bør du tippe høyt på <strong>Spørsmål 14 (Haaland-scoringer)</strong> og <strong>Spørsmål 6 (Toppscorer)</strong>! Dersom han scorer mer enn 8 mål, foreslår vi å reise en statue av ham i Telenor Arena med en gang. 🗿
+          `;
+        } else if (qNorm.includes("jury") || qNorm.includes("webside") || qNorm.includes("design") || qNorm.includes("100") || qNorm.includes("bestikk")) {
+          reply = `
+            🤫 <strong>Hemmeligheten bak de 100 jurypoengene:</strong><br>
+            Juryen i Telenor er svært svak for nystekte vafler og nytraktet kaffe. ☕🧇<br><br>
+            Siden vi må følge Telenors etiske retningslinjer, kan vi ikke bestikke dem direkte. Men vi stiller ekstremt sterkt uansett! Siden har nemlig et state-of-the-art design basert på <strong>Telegrafen Designsystem</strong> med vakker Midnight Blue-bakgrunn, lekne micro-animations og en fullstendig integrert chat-assistent. Det blir 100 poeng tvert! 😎
+          `;
+        } else {
+          reply = `
+            Takk for spørsmålet ditt! Jeg er programmert til å svare på fotballspørsmål.<br><br>
+            Spør meg om:<br>
+            - "Hvem er favoritter i VM?"<br>
+            - "Hva spiser Erling Haaland?"<br>
+            - "Hvordan vinner jeg de 100 jurypoengene?"<br>
+            - "Fortell om Norges kamper."
+          `;
+        }
+
+        appendChatMessage(reply, 'bot');
+      }, 400);
+    }
+
+    // ==========================================
+    // SHAREABLE LINKS & EXPORT FEATURES
+    // ==========================================
+    function generateShareLink() {
+      const name = document.getElementById("participant-name").value.trim() || "Anonym kollega";
+      const shareData = {
+        name: name,
+        predictions: predictions
+      };
+      try {
+        const jsonStr = JSON.stringify(shareData);
+        const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
+        const shareUrl = window.location.href.split('#')[0] + '#share=' + base64;
+        
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast(`Delingslenke for ${name} kopiert til utklippstavlen! 🚀`);
+        }).catch(err => {
+          // Fallback if clipboard API is blocked
+          alert(`Kopier denne lenken for å dele dine svar:\n\n${shareUrl}`);
+        });
+      } catch (e) {
+        console.error("Feil ved generering av delingslenke", e);
+        showToast("Kunne ikke generere delingslenke.", "error");
+      }
+    }
+
+    function importShareCodePrompt() {
+      const code = prompt("Lim inn delingskoden eller delingslenken du har mottatt fra din kollega her:");
+      if (code && code.trim()) {
+        let cleanCode = code.trim();
+        // If they pasted the full URL instead of just the code, extract the hash part!
+        if (cleanCode.includes("#share=")) {
+          cleanCode = cleanCode.split("#share=")[1];
+        }
+        
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(cleanCode)));
+          const shareData = JSON.parse(jsonStr);
+          
+          if (shareData && shareData.name !== undefined) {
+            const confirmLoad = confirm(`Laste inn svar fra ${shareData.name}? Dette vil overskrive dine nåværende svar i nettleseren.`);
+            if (confirmLoad) {
+              document.getElementById("participant-name").value = shareData.name;
+              saveParticipantName(shareData.name);
+              
+              predictions = shareData.predictions || {};
+              localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+              
+              loadPredictions();
+              recalculateScores();
+              
+              showToast(`Tips fra ${shareData.name} er lastet inn! ⚽`);
+            }
+          } else {
+            showToast("Ugyldig kode format.", "error");
+          }
+        } catch (e) {
+          console.error("Feil ved parsing av delingskode", e);
+          showToast("Kunne ikke lese delingskoden. Sjekk at du kopierte hele koden.", "error");
+        }
+      }
+    }
+
+    function checkSharedLink() {
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#share=")) {
+        try {
+          const base64 = hash.substring(7);
+          const jsonStr = decodeURIComponent(escape(atob(base64)));
+          const shareData = JSON.parse(jsonStr);
+          
+          if (shareData && shareData.name !== undefined) {
+            // Confirm with user to prevent overwriting their current state
+            const confirmLoad = confirm(`Du har åpnet en delingslenke fra ${shareData.name}.\n\nVil du laste inn svarene deres? Dette vil overskrive dine nåværende svar i nettleseren.`);
+            
+            if (confirmLoad) {
+              document.getElementById("participant-name").value = shareData.name;
+              saveParticipantName(shareData.name);
+              
+              predictions = shareData.predictions || {};
+              localStorage.setItem("vm_predictions", JSON.stringify(predictions));
+              
+              loadPredictions();
+              recalculateScores();
+              
+              showToast(`Tips fra ${shareData.name} er lastet inn! ⚽`);
+            }
+            // Clear hash so reload doesn't prompt again
+            window.location.hash = "";
+          }
+        } catch (e) {
+          console.error("Feil ved innlasting av delte tips", e);
+        }
+      }
+    }
+
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+
+      const toast = document.createElement("div");
+      toast.style.background = "rgba(0, 20, 40, 0.95)";
+      toast.style.border = type === "success" ? "1px solid var(--tg-cyan)" : "1px solid #ffb400";
+      toast.style.color = "#fff";
+      toast.style.padding = "12px 20px";
+      toast.style.borderRadius = "var(--radius-md)";
+      toast.style.boxShadow = "0 10px 30px rgba(0, 0, 0, 0.4)";
+      toast.style.fontSize = "0.9rem";
+      toast.style.fontWeight = "600";
+      toast.style.display = "flex";
+      toast.style.alignItems = "center";
+      toast.style.gap = "8px";
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(20px)";
+      toast.style.transition = "all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)";
+      toast.style.pointerEvents = "auto";
+      toast.style.maxWidth = "350px";
+
+      const icon = document.createElement("span");
+      icon.innerText = type === "success" ? "⚽" : "⚠️";
+      toast.appendChild(icon);
+
+      const text = document.createElement("span");
+      text.innerText = message;
+      toast.appendChild(text);
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "1";
+        toast.style.transform = "translateY(0)";
+      }, 50);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(-20px)";
+        setTimeout(() => {
+          toast.remove();
+        }, 300);
+      }, 4000);
+    }
+  </script>
+
+  <!-- Toast Container -->
+  <div id="toast-container" style="position: fixed; bottom: 24px; right: 24px; z-index: 10000; display: flex; flex-direction: column; gap: 8px; pointer-events: none;"></div>
+
+</body>
+</html>
